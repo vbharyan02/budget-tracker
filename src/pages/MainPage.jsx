@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import supabase from '../lib/supabase'
+import TransactionPieChart from '../components/TransactionPieChart'
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -183,6 +184,10 @@ export default function MainPage() {
             </li>
           ))}
         </ul>
+      )}
+
+      {!isLoading && !error && (
+        <TransactionPieChart transactions={transactions} />
       )}
     </div>
   )
