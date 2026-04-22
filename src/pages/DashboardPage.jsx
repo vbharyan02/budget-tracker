@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import supabase from '../lib/supabase'
+import TransactionPieChart from '../components/TransactionPieChart'
 
 export default function DashboardPage() {
   const navigate = useNavigate()
@@ -117,6 +118,7 @@ export default function DashboardPage() {
           })}
         </ul>
       )}
+      <TransactionPieChart />
     </div>
   )
 }
